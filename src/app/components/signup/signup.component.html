@@ -1,0 +1,94 @@
+<div class="auth-body">
+  <button class="icon-button theme-toggle auth-theme-toggle" type="button" data-theme-toggle
+    aria-label="Switch color theme" title="Switch color theme">
+    <i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+  </button>
+  <main class="auth-page">
+    <section class="auth-card">
+      <a class="auth-brand" href="index.html"><span class="brand-icon"><i class="bi bi-grid-1x2-fill"
+            aria-hidden="true"></i></span><span><strong>adminHMD</strong><small>Create your adminHMD
+            account.</small></span></a>
+      <div class="auth-visual"><img src="images/png/dasher-ui-bootstrap-5.jpg" alt="adminHMD dashboard interface"></div>
+      <form [formGroup]="this.signupForm" class="needs-validation" novalidate>
+        <div class="mb-4">
+          <p class="eyebrow mb-1">Secure Access</p>
+          <h1 class="h3 mb-1">Register</h1>
+          <p class="text-muted mb-0">Create your adminHMD account.</p>
+        </div>
+        <div class="mb-3"><label class="form-label" for="registerName">FirstName</label><input class="form-control"
+            id="registerName" type="text" formControlName="firstName" [class.is-invalid]="signupForm.controls['firstName'].invalid &&
+                      (signupForm.controls['firstName'].dirty ||
+                       signupForm.controls['firstName'].touched)">
+          <div class="invalid-feedback">
+            <div *ngIf="signupForm.controls['firstName'].errors?.['required']">First name is required.</div>
+            <div *ngIf="signupForm.controls['firstName'].errors?.['minlength']">FirstName Should be at least 3 charac
+            </div>
+          </div>
+        </div>
+        <div class="mb-3"><label class="form-label" for="registerName">LastName</label><input class="form-control"
+            id="registerName" type="text" formControlName="lastName" [class.is-invalid]="signupForm.controls['lastName'].invalid &&
+                      (signupForm.controls['lastName'].dirty ||
+                       signupForm.controls['lastName'].touched)">
+          <div class="invalid-feedback">
+            <div *ngIf="signupForm.controls['lastName'].errors?.['required']">LastName is Required</div>
+            <div *ngIf="signupForm.controls['lastName'].errors?.['minlength']">LastName Should be at least 3 charac
+            </div>
+          </div>
+        </div>
+        <div class="mb-3"><label class="form-label" for="registerEmail">Email</label><input class="form-control"
+            id="registerEmail" type="email" formControlName="email" [class.is-invalid]="signupForm.controls['email'].invalid&&
+            (signupForm.controls['email'].dirty||
+              signupForm.controls['email'].touched
+            )"><span class="text-danger">{{errorMsg}}</span>
+          <div class="invalid-feedback">
+            <div *ngIf="signupForm.controls['email'].errors?.['required']">Email is required</div>
+            <div *ngIf="signupForm.controls['email'].errors?.['pattern']">Email format invalid</div>
+          </div>
+        </div>
+        <div class="mb-3"><label class="form-label" for="registerName">PhoneNumber</label><input class="form-control"
+            id="registerName" type="text" formControlName="phoneNumber" [class.is-invalid]="signupForm.controls['phoneNumber'].invalid&&
+            (signupForm.controls['phoneNumber'].dirty||
+              signupForm.controls['phoneNumber'].touched
+            )">
+          <div class="invalid-feedback">
+            <div *ngIf="signupForm.controls['phoneNumber'].errors?.['required']">Phone number is required.</div>
+            <div *ngIf="signupForm.controls['phoneNumber'].errors?.['pattern']">Phone number format invalid.</div>
+          </div>
+        </div>
+        <div class="mb-3"><label class="form-label" for="registerName">Address</label><input class="form-control"
+            id="registerName" type="text" formControlName="address" [class.is-invalid]="signupForm.controls['address'].invalid&&(
+            signupForm.controls['address'].dirty||
+            signupForm.controls['address'].touched)">
+          <div class="invalid-feedback">
+            <div *ngIf="signupForm.controls['address'].errors?.['required']">Address is required.</div>
+            <div *ngIf="signupForm.controls['address'].errors?.['minlength']">Address should be at least 4 charac</div>
+          </div>
+        </div>
+        <div class="mb-3"><label class="form-label" for="registerPassword">Password</label><input class="form-control"
+            id="registerPassword" type="password" formControlName="password" [class.is-invalid]="signupForm.controls['password'].invalid&&(
+            signupForm.controls['password'].dirty||
+            signupForm.controls['password'].touched)">
+          <div class="invalid-feedback">
+            <div *ngIf="signupForm.controls['password'].errors?.['required']">Password is required</div>
+            <div *ngIf="signupForm.controls['password'].errors?.['pattern']">Password format invalid</div>
+          </div>
+        </div>
+        <div style="display: none;">
+          <input type="file" class="form-control" #filePicker (change)="onFileSelected($event)">
+        </div>
+
+        <div class="col-6 form-group mb-3">
+          <button type="button" class="btn-warning" (click)="filePicker.click()" *ngIf="this.path=='/signupOfficer'">
+            Choose Your Photo
+          </button>
+        </div>
+        <button class="btn btn-primary w-100" type="submit" (click)="signup()"><i class="bi bi-person-plus"
+            aria-hidden="true"></i> Create
+          Account</button>
+      </form>
+
+      <div class="auth-footer">Already have an account? <a routerLink="/login">Sign in</a></div>
+    </section>
+  </main>
+
+</div>

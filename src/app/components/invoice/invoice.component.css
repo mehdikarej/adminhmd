@@ -1,0 +1,103 @@
+.invoice-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 40px;
+  background: white;
+  color: #222;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.invoice-header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.company-info {
+  text-align: right;
+}
+
+.company-info h2 {
+  margin-bottom: 5px;
+}
+
+.client-section {
+  margin: 30px 0;
+}
+
+.client-section h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+}
+
+.invoice-table th {
+  background: #f5f5f5;
+  font-weight: 600;
+}
+
+.total-section {
+  width: 300px;
+  margin-left: auto;
+  margin-top: 30px;
+}
+
+.total-section > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.total-ttc {
+  border-top: 2px solid #222;
+  margin-top: 10px;
+  padding-top: 15px !important;
+  font-size: 18px;
+}
+
+.invoice-footer {
+  margin-top: 50px;
+  text-align: center;
+  color: #777;
+}
+
+.invoice-actions {
+  margin-top: 30px;
+  text-align: center;
+}
+
+@media print {
+
+  body {
+    background: white;
+  }
+
+  .invoice-container {
+    margin: 0;
+    max-width: none;
+    box-shadow: none;
+    padding: 20px;
+  }
+
+  .invoice-actions {
+    display: none;
+  }
+
+}

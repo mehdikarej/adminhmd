@@ -1,0 +1,67 @@
+
+ <main class="dashboard-content">
+  <div class="container-fluid px-3 px-lg-4 py-4">
+    <div class="page-heading">
+      <div class="page-heading-copy">
+        <span class="page-icon"><i class="bi bi-table" aria-hidden="true"></i></span>
+        <div>
+          <p class="eyebrow mb-1">Data</p>
+          <h1 class="h3 mb-1">Tables</h1>
+          <p class="text-muted mb-0">Use responsive, searchable tables for operational records.</p>
+        </div>
+      </div>
+
+    </div>
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="h5 mb-1 section-title"><i class="bi bi-table" aria-hidden="true"></i><span>Advanced Table</span>
+          </h2>
+
+        </div>
+      </div>
+       <p class="text-muted mb-0">Searchable responsive table for Invoice.</p>
+         <div class="table-responsive">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+               <th>InvoiceNumber</th>
+              <th>CurrentDate</th>
+              <th>FirstName</th>
+              <th>LastName</th>
+              <th>Email</th> 
+              <th>Description</th>
+               <th>Name</th>
+              <th>PriceHT</th>
+              <th>TVA</th>
+              <th>PriceTTC</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor=" let inv of invoiceTab">
+              <td class="semibold">{{inv.invoiceNumber}}</td>
+              <td class="semibold">{{inv.currentDate}}</td>
+              <td class="fw-semibold">{{inv.user.firstName}}</td>
+              <td class="fw-semibold">{{inv.user.lastName}}</td>
+              <td class="fw-semibold">{{inv.user.email}}</td>
+              <td class="fw-semibold">{{inv.estimate.training.description}}</td>
+              <td class="fw-semibold">{{inv.estimate.training.name}}</td>
+              <td class="fw-semibold">{{inv.estimate.priceHT}}</td>
+              <td class="fw-semibold">{{inv.estimate.tva}}</td>
+              <td class="fw-semibold">{{inv.estimate.priceTTC}}</td>
+               <td class="text-center">
+                <button class="btn btn-light btn-sm" type="button" (click)="viewInvoice(inv.id)">View</button>
+                <button class="btn  btn-danger btn-sm" type="button" (click)="deleteInvoice(inv.id)">Delete</button>
+              </td>
+
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+ </main>
+ 
+ 

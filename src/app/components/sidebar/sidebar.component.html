@@ -1,0 +1,83 @@
+<div class="sidebar-backdrop" data-sidebar-close></div>
+
+<aside class="admin-sidebar" id="adminSidebar" aria-label="Main navigation">
+  <div class="sidebar-header">
+    <a class="brand-mark" routerLink="" aria-label="adminHMD dashboard">
+      <span class="brand-icon"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i></span>
+      <span class="brand-copy">
+        <span class="brand-title">adminHMD</span>
+        <span class="brand-subtitle">Admin Template</span>
+      </span>
+    </a>
+  </div>
+
+  <nav class="sidebar-nav">
+
+    <a class="nav-link" *ngIf="isLoggedIn()&& decoded.roles=='admin'" routerLink="/viewAllClients">
+      <span class="nav-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+      <span class="nav-text">Users</span>
+    </a>
+    <a class="nav-link" *ngIf="isLoggedIn()&& decoded.roles=='admin'" routerLink="/addTraining">
+      <span class="nav-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+      <span class="nav-text">Add Training</span>
+    </a>
+    <a class="nav-link" *ngIf="isLoggedIn()" routerLink="/viewAllTrainings">
+      <span class="nav-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+      <span class="nav-text">Trainings</span>
+    </a>
+    <a class="nav-link active" *ngIf="isLoggedIn()&& decoded.roles=='admin'" routerLink="/viewAllEstimates"
+      aria-current="page">
+      <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+      <span class="nav-text">Estimates</span>
+    </a>
+
+    <a class="nav-link" *ngIf="isLoggedIn()&& decoded.roles=='admin'" routerLink="/viewAllInvoices">
+      <span class="nav-icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+      <span class="nav-text">Invoices</span>
+    </a>
+
+    <a class="nav-link active" *ngIf="isLoggedIn()&& decoded.roles=='client'" routerLink="/getEstimate"
+      aria-current="page">
+      <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+      <span class="nav-text">Get Estimate</span>
+    </a>
+    <a class="nav-link active" *ngIf="isLoggedIn()&& decoded.roles=='anAccountant'" routerLink="/trainingClients"
+      aria-current="page">
+      <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+      <span class="nav-text">Training Clients</span>
+    </a>
+    <a class="nav-link active" *ngIf="isLoggedIn()&& decoded.roles=='anAccountant'" routerLink="/addEstimate"
+      aria-current="page">
+      <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+      <span class="nav-text">Add Estimate</span>
+    </a>
+
+    <a class="nav-link active" *ngIf="isLoggedIn()&& decoded.roles=='anAccountant'" routerLink="/sendingEstimateInvoice"
+      aria-current="page">
+      <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+      <span class="nav-text">Sending EstimateInvoice</span>
+    </a>
+    <a class="nav-link active" *ngIf="isLoggedIn()&& decoded.roles=='anAccountant'" routerLink="/addInvoice"
+      aria-current="page">
+      <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+      <span class="nav-text">AddInvoice</span>
+    </a>
+    <a class="nav-link active" *ngIf="isLoggedIn()&& decoded.roles=='anAccountant'" routerLink="/searchInvoiceEstimate"
+      aria-current="page">
+      <span class="nav-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
+      <span class="nav-text">Search InvoiceEstimate</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-user">
+    <img class="avatar-img avatar-md sidebar-user-avatar" [src]="decoded?.avatar || 'images/avatar/avatar.jpg'"
+      alt="User avatar">
+    <strong></strong>
+    <small>Active Workspace</small>
+  </div>
+
+  <div class="sidebar-footer">
+    <span class="status-dot"></span>
+    <span class="sidebar-footer-text">System running smoothly</span>
+  </div>
+</aside>

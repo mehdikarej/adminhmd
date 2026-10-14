@@ -1,0 +1,143 @@
+<div class="invoice-container">
+
+  <!-- HEADER -->
+  <div class="invoice-header">
+
+    <div>
+      <h1>FACTURE</h1>
+
+      <p>
+        <strong>{{ invoice.invoiceNumber }}</strong>
+      </p>
+
+      <p>
+        Date : {{ invoice.currentDate | date:'dd/MM/yyyy' }}
+      </p>
+    </div>
+
+    <div class="company-info">
+      <h2>Crococoder</h2>
+      <p>Web & Training</p>
+      <p>Adresse de votre entreprise</p>
+      <p>Email : contact#64example.com</p>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- CLIENT -->
+  <div class="client-section">
+
+    <h3>Facturé à :</h3>
+
+    <p>
+      <strong>
+        {{ invoice.firstName }}
+        {{ invoice.lastName}}
+      </strong>
+    </p>
+
+    <p>
+      {{ invoice.email }}
+    </p>
+
+  </div>
+
+  <!-- DETAILS FACTURE -->
+  <table class="invoice-table">
+
+    <thead>
+      <tr>
+        <th>Formation</th>
+        <th>Description</th>
+        <th>Prix HT</th>
+        <th>TVA</th>
+        <th>Prix TTC</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+
+        <td>
+          {{ invoice.name }}
+        </td>
+
+        <td>
+          {{ invoice.description }}
+        </td>
+
+        <td>
+          {{ invoice. priceHT}}
+        </td>
+
+        <td>
+           {{ invoice.tva}} %
+        </td>
+
+        <td>
+           {{ invoice.priceTTC}}
+        </td>
+
+      </tr>
+    </tbody>
+
+  </table>
+
+  <!-- TOTAUX -->
+  <div class="total-section">
+
+    <div>
+      <span>Total HT :</span>
+
+      <strong>
+        {{ invoice.priceHT }}
+      </strong>
+    </div>
+
+    <div>
+      <span>TVA :</span>
+
+      <strong>
+        {{ invoice.tva }} %
+      </strong>
+    </div>
+
+    <div class="total-ttc">
+
+      <span>Total TTC :</span>
+
+      <strong>
+        {{ invoice.priceTTC }}
+      </strong>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="invoice-footer">
+
+    <p>
+      Merci pour votre confiance.
+    </p>
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="invoice-actions">
+
+    <button
+      class="btn btn-primary"
+      type="button"
+      (click)="printInvoice()">
+
+      <i class="bi bi-printer"></i>
+      Imprimer la facture
+
+    </button>
+
+  </div>
+
+</div>

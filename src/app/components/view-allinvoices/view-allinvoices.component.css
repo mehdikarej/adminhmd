@@ -1,0 +1,16 @@
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 30px;
+}
+
+.invoice-table th,
+.invoice-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+}
+
+.invoice-table th {
+  background: #f5f5f5;
+  font-weight: 600;
+}
